@@ -1,0 +1,558 @@
+{
+  "id": "mis-laudon-ch1-5",
+  "title": "MIS 选择题练习",
+  "description": "依据笔记第 1–5 章出题，题干为英文。",
+  "source": "Laudon, Management Information Systems: Managing the Digital Firm, 17th edition, chapters 1-5",
+  "uiLang": "zh",
+  "explainLang": "简体中文",
+  "math": false,
+  "sections": [
+    {
+      "id": "ch1",
+      "title": "当今全球企业中的信息系统",
+      "subtitle": "Information Systems in Global Business Today"
+    },
+    {
+      "id": "ch2",
+      "title": "全球电子商务与协作",
+      "subtitle": "Global E-Business and Collaboration"
+    },
+    {
+      "id": "ch3",
+      "title": "信息系统、组织与战略",
+      "subtitle": "Information Systems, Organizations, and Strategy"
+    },
+    {
+      "id": "ch4",
+      "title": "信息系统中的伦理与社会问题",
+      "subtitle": "Ethical and Social Issues in Information Systems"
+    },
+    {
+      "id": "ch5",
+      "title": "IT 基础设施与新兴技术",
+      "subtitle": "IT Infrastructure and Emerging Technologies"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "section": "ch1",
+      "stem": "After Citibank introduced ATMs, competing banks had to offer them as well. Which strategic business objective does this kind of investment serve?",
+      "options": [
+        "Operational excellence",
+        "Customer and supplier intimacy",
+        "Competitive advantage",
+        "Survival"
+      ],
+      "answer": 3,
+      "explain": "“做生意必须有”的投资对应生存（survival）：跟上对手，或满足法规要求。"
+    },
+    {
+      "id": "q02",
+      "section": "ch1",
+      "stem": "Which of the following statements about digital firms is NOT true?",
+      "options": [
+        "Most firms today are fully digital.",
+        "Core business processes are accomplished through digital networks.",
+        "Time shifting means business is conducted continuously, 24/7.",
+        "Space shifting means work can take place anywhere in the world."
+      ],
+      "answer": 0,
+      "explain": "数字化企业是一个方向，现实中完全数字化的企业并不多。"
+    },
+    {
+      "id": "q03",
+      "section": "ch1",
+      "stem": "In UPS's package tracking system, which of the following is an output?",
+      "options": [
+        "A driver scans a package bar code with the DIAD.",
+        "The central computer updates the package's status.",
+        "A customer sees \"Delivered\" on the tracking website.",
+        "The recipient signs on the handheld's screen."
+      ],
+      "answer": 2,
+      "explain": "输出是把处理后的信息传给需要的人；扫描和签名是输入，更新状态是处理。"
+    },
+    {
+      "id": "q04",
+      "section": "ch1",
+      "stem": "Which of the following is the best example of information, rather than data?",
+      "options": [
+        "A single bar code scanned at a checkout counter",
+        "\"7,156 bottles of dish detergent were sold in this store this week\"",
+        "The timestamp recorded for one transaction",
+        "A continuous stream of raw sensor readings"
+      ],
+      "answer": 1,
+      "explain": "数据是原始事实的流，信息是加工成有意义、有用形式的数据。"
+    },
+    {
+      "id": "q05",
+      "section": "ch1",
+      "stem": "At UPS, monitoring service levels and costs belongs to which dimension of information systems?",
+      "options": [
+        "Management",
+        "Organizations",
+        "Technology",
+        "None of these; it belongs to the social environment"
+      ],
+      "answer": 0,
+      "explain": "UPS 例子里，流程是组织维度，监控服务水平和成本是管理维度，手持电脑和网络是技术维度。"
+    },
+    {
+      "id": "q06",
+      "section": "ch1",
+      "stem": "Which of the following pairings of complementary assets is INCORRECT?",
+      "options": [
+        "Efficient business processes — organizational asset",
+        "Training programs — managerial asset",
+        "Technology and service firms in adjacent markets — social asset",
+        "A strong IS development team — managerial asset"
+      ],
+      "answer": 3,
+      "explain": "强大的信息系统开发团队属于组织性资产，不是管理性资产。"
+    },
+    {
+      "id": "q07",
+      "section": "ch1",
+      "stem": "The sociotechnical view of information systems holds that:",
+      "options": [
+        "technical systems should be optimized before social systems.",
+        "optimal organizational performance comes from jointly optimizing the social and technical systems.",
+        "the behavioral approach should replace the technical approach.",
+        "mathematical models are the primary way to study information systems."
+      ],
+      "answer": 1,
+      "explain": "社会技术视角要求同时优化社会系统和技术系统，避免纯技术思维。"
+    },
+    {
+      "id": "q08",
+      "section": "ch1",
+      "stem": "All of the following are returns on IT investment EXCEPT:",
+      "options": [
+        "increases in productivity.",
+        "increases in revenue.",
+        "a higher stock market value.",
+        "increases in transaction costs."
+      ],
+      "answer": 3,
+      "explain": "回报体现在生产力、收入、长期战略地位和股票市值；交易成本增加不是回报。"
+    },
+    {
+      "id": "q09",
+      "section": "ch2",
+      "stem": "Which type of system would you use to track the flow of materials on a factory floor?",
+      "options": [
+        "MIS",
+        "TPS",
+        "DSS",
+        "ESS"
+      ],
+      "answer": 1,
+      "explain": "TPS 记录日常运营的例行交易，回答“现在发生了什么”。它不属于 BI。"
+    },
+    {
+      "id": "q10",
+      "section": "ch2",
+      "stem": "\"What would happen to our production schedule if December sales doubled?\" Which type of system is best suited to answer this question?",
+      "options": [
+        "MIS",
+        "ESS",
+        "DSS",
+        "TPS"
+      ],
+      "answer": 2,
+      "explain": "DSS 服务中层管理，处理 what-if 这类非例行决策。"
+    },
+    {
+      "id": "q11",
+      "section": "ch2",
+      "stem": "Fulfilling a customer order is the classic example of a:",
+      "options": [
+        "functional business process.",
+        "support activity in the value chain.",
+        "cross-functional business process.",
+        "standard operating procedure."
+      ],
+      "answer": 2,
+      "explain": "订单依次经过销售、会计、生产三个部门，是跨职能流程。"
+    },
+    {
+      "id": "q12",
+      "section": "ch2",
+      "stem": "A report comparing each region's actual annual sales with planned sales is a typical output of a(n):",
+      "options": [
+        "DSS",
+        "MIS",
+        "TPS",
+        "KMS"
+      ],
+      "answer": 1,
+      "explain": "MIS 服务中层管理，用 TPS 的汇总数据生成例行报表。"
+    },
+    {
+      "id": "q13",
+      "section": "ch2",
+      "stem": "Which of the following statements about executive support systems (ESS) is true?",
+      "options": [
+        "They serve senior management and address nonroutine decisions requiring judgment, evaluation, and insight.",
+        "They record the routine daily transactions of the business.",
+        "They serve middle management and answer routine questions with predefined procedures.",
+        "They manage relationships with suppliers and logistics companies."
+      ],
+      "answer": 0,
+      "explain": "ESS 专门服务高层管理，结合外部事件，典型界面是数字仪表盘。"
+    },
+    {
+      "id": "q14",
+      "section": "ch2",
+      "stem": "Which enterprise application is an interorganizational system that manages relationships with suppliers, distributors, and logistics companies?",
+      "options": [
+        "Enterprise (ERP) systems",
+        "Customer relationship management (CRM) systems",
+        "Knowledge management systems (KMS)",
+        "Supply chain management (SCM) systems"
+      ],
+      "answer": 3,
+      "explain": "SCM 是跨组织系统，以最低成本、最快速度把正确数量的产品送到消费点。"
+    },
+    {
+      "id": "q15",
+      "section": "ch2",
+      "stem": "In the time/space collaboration matrix, videoconferencing belongs in which cell?",
+      "options": [
+        "Same time / colocated",
+        "Different time / colocated",
+        "Same time / remote",
+        "Different time / remote"
+      ],
+      "answer": 2,
+      "explain": "视频会议是同步（synchronous）的远程互动：同时、异地。"
+    },
+    {
+      "id": "q16",
+      "section": "ch2",
+      "stem": "Which of the following is NOT a capability of enterprise social networking tools?",
+      "options": [
+        "Creating member profiles",
+        "Managing the supply chain",
+        "Sharing and managing content",
+        "Tagging and social bookmarking"
+      ],
+      "answer": 1,
+      "explain": "企业社交网络工具围绕人和内容，不管供应链。"
+    },
+    {
+      "id": "q17",
+      "section": "ch3",
+      "stem": "A view of organizations that emphasizes group relationships, values, and structures is the:",
+      "options": [
+        "technical (microeconomic) definition.",
+        "behavioral definition.",
+        "transaction cost theory.",
+        "value chain model."
+      ],
+      "answer": 1,
+      "explain": "行为视角把组织看成一组权利、特权、义务和责任的平衡；技术视角只看输入怎样变成输出。"
+    },
+    {
+      "id": "q18",
+      "section": "ch3",
+      "stem": "Which of the following statements about disruptive technologies is NOT true?",
+      "options": [
+        "They are substitute products that perform as well as or better than what is currently produced.",
+        "Fast followers often overtake the inventors.",
+        "Personal computers and smartphones are examples.",
+        "First movers always become the market leaders."
+      ],
+      "answer": 3,
+      "explain": "先行者不一定赢；有规模和资源的快速跟随者常常后来居上。"
+    },
+    {
+      "id": "q19",
+      "section": "ch3",
+      "stem": "According to transaction cost theory, when IT lowers the cost of market participation, firms tend to:",
+      "options": [
+        "outsource work rather than grow by hiring more employees.",
+        "add more layers of management.",
+        "bring all activities back in-house.",
+        "reduce their use of markets."
+      ],
+      "answer": 0,
+      "explain": "交易成本是参与市场的成本。它下降后，企业更愿意外包而不是自己扩张。"
+    },
+    {
+      "id": "q20",
+      "section": "ch3",
+      "stem": "Information technology helps firms reduce all of the following EXCEPT:",
+      "options": [
+        "transaction costs.",
+        "environmental scanning.",
+        "agency costs.",
+        "management costs."
+      ],
+      "answer": 1,
+      "explain": "信息系统帮助组织做环境扫描，不会减少它。"
+    },
+    {
+      "id": "q21",
+      "section": "ch3",
+      "stem": "The Internet makes price and product information available to everyone. Which of Porter's competitive forces does this strengthen most directly?",
+      "options": [
+        "Suppliers",
+        "New market entrants",
+        "Customers",
+        "Substitute products and services"
+      ],
+      "answer": 2,
+      "explain": "信息透明提高了客户的议价能力，迫使企业只拼价格。"
+    },
+    {
+      "id": "q22",
+      "section": "ch3",
+      "stem": "Walmart's continuous replenishment system is an example of which generic strategy?",
+      "options": [
+        "Product differentiation",
+        "Low-cost leadership",
+        "Focus on market niche",
+        "Strengthening customer and supplier intimacy"
+      ],
+      "answer": 1,
+      "explain": "高效客户响应和持续补货系统支撑的是低成本领先。"
+    },
+    {
+      "id": "q23",
+      "section": "ch3",
+      "stem": "In the value chain model, which of the following is a support activity?",
+      "options": [
+        "Inbound logistics",
+        "Sales and marketing",
+        "Service",
+        "Technology"
+      ],
+      "answer": 3,
+      "explain": "支持活动包括组织基础设施、人力资源、技术和采购。"
+    },
+    {
+      "id": "q24",
+      "section": "ch3",
+      "stem": "Which of the following statements about a value web is NOT true?",
+      "options": [
+        "It is inflexible and slow to adapt to changes in supply and demand.",
+        "It is more customer driven than a traditional value chain.",
+        "It operates in a less linear fashion than a traditional value chain.",
+        "It is a collection of independent firms that use IT to coordinate their value chains."
+      ],
+      "answer": 0,
+      "explain": "价值网更以客户为导向、更非线性，也更灵活。"
+    },
+    {
+      "id": "q25",
+      "section": "ch4",
+      "stem": "Why do new information systems create legal gray areas?",
+      "options": [
+        "Old laws are automatically repealed by new technology.",
+        "They create new situations that existing rules do not cover.",
+        "Most firms deliberately break the law.",
+        "Ethical principles do not apply to technology."
+      ],
+      "answer": 1,
+      "explain": "IT 带来旧规则管不到的新情况，法律要好几年才能跟上。"
+    },
+    {
+      "id": "q26",
+      "section": "ch4",
+      "stem": "Which of the following is NOT one of the five steps of ethical analysis?",
+      "options": [
+        "Identify and clearly describe the facts.",
+        "Identify the stakeholders.",
+        "Identify the potential consequences of your options.",
+        "Assign responsibility."
+      ],
+      "answer": 3,
+      "explain": "五步是：事实、冲突与价值、利益相关者、选项、后果。没有“分配责任”。"
+    },
+    {
+      "id": "q27",
+      "section": "ch4",
+      "stem": "A man steals from a grocery store to feed his starving family. Under which ethical principle would this action be considered acceptable?",
+      "options": [
+        "Kant's categorical imperative",
+        "The Golden Rule",
+        "The utilitarian principle",
+        "The \"no free lunch\" rule"
+      ],
+      "answer": 2,
+      "explain": "按功利主义，家人的生存是更高的价值。康德绝对命令和黄金法则都会判它是错的。"
+    },
+    {
+      "id": "q28",
+      "section": "ch4",
+      "stem": "The mechanisms for determining who is responsible for an action are referred to as:",
+      "options": [
+        "Responsibility",
+        "Liability",
+        "Due process",
+        "Accountability"
+      ],
+      "answer": 3,
+      "explain": "问责（accountability）是确定谁该负责的机制；responsibility 是个人承担后果，liability 让受害者追回损失。"
+    },
+    {
+      "id": "q29",
+      "section": "ch4",
+      "stem": "Combining data from multiple sources to discover that a job applicant shares a telephone number with a known criminal is an example of:",
+      "options": [
+        "NORA",
+        "Profiling",
+        "Behavioral targeting",
+        "A web beacon"
+      ],
+      "answer": 0,
+      "explain": "NORA 是非显性关系识别，找隐蔽的关联；侧写（profiling）是形成个人详细档案。"
+    },
+    {
+      "id": "q30",
+      "section": "ch4",
+      "stem": "Fair Information Practices (FIP) are based on the notion of:",
+      "options": [
+        "the opt-out model of consent.",
+        "a mutuality of interest between the record holder and the individual.",
+        "industry self-regulation.",
+        "the right to be forgotten."
+      ],
+      "answer": 1,
+      "explain": "FIP 基于记录持有者与个人之间的利益互惠（mutuality of interest）。"
+    },
+    {
+      "id": "q31",
+      "section": "ch4",
+      "stem": "Where is a cookie stored?",
+      "options": [
+        "On the website's server",
+        "In an advertising network's database",
+        "On the hard drive of the visitor's own computer",
+        "At the Internet service provider"
+      ],
+      "answer": 2,
+      "explain": "Cookie 是网站发给浏览器的小文本文件，存在访问者自己电脑的硬盘上。"
+    },
+    {
+      "id": "q32",
+      "section": "ch4",
+      "stem": "Which of the following statements about the U.S. CAN-SPAM Act of 2003 is true?",
+      "options": [
+        "It makes spamming illegal.",
+        "It requires opt-in consent for all marketing email.",
+        "It applies only to data about EU citizens.",
+        "It requires commercial email senders to identify themselves but does not outlaw spamming."
+      ],
+      "answer": 3,
+      "explain": "CAN-SPAM 不禁止垃圾邮件，只要求商业邮件发送者表明身份。"
+    },
+    {
+      "id": "q33",
+      "section": "ch5",
+      "stem": "Virtualization is best described as:",
+      "options": [
+        "presenting a single physical resource as multiple logical resources.",
+        "locating servers near the source of the data.",
+        "placing two or more processors on a single integrated circuit.",
+        "paying only for the computing power actually used."
+      ],
+      "answer": 0,
+      "explain": "虚拟化让一个物理资源表现为多个逻辑资源。其余三项分别是边缘计算、多核处理器和按需计算。"
+    },
+    {
+      "id": "q34",
+      "section": "ch5",
+      "stem": "On-demand computing means that a firm:",
+      "options": [
+        "builds its own data center to handle peak loads.",
+        "pays only for the computing power it actually uses.",
+        "lets employees use their own devices for work.",
+        "replaces commercial software with open-source software."
+      ],
+      "answer": 1,
+      "explain": "按需计算（也叫效用计算）就是按用量付费。"
+    },
+    {
+      "id": "q35",
+      "section": "ch5",
+      "stem": "Which of the following is NOT a type of cloud computing service?",
+      "options": [
+        "Infrastructure as a service (IaaS)",
+        "Platform as a service (PaaS)",
+        "System integration services",
+        "Software as a service (SaaS)"
+      ],
+      "answer": 2,
+      "explain": "云服务只有 IaaS、PaaS、SaaS 三层；系统集成属于咨询与系统集成服务。"
+    },
+    {
+      "id": "q36",
+      "section": "ch5",
+      "stem": "Which of the following statements about Java is NOT true?",
+      "options": [
+        "It is operating system–independent and processor-independent.",
+        "It is an object-oriented programming language.",
+        "It requires a Java Virtual Machine to run.",
+        "It cannot run on mobile devices."
+      ],
+      "answer": 3,
+      "explain": "装了 JVM 的任何设备都能运行 Java，包括移动设备。"
+    },
+    {
+      "id": "q37",
+      "section": "ch5",
+      "stem": "Which of the following is the best example of a legacy system?",
+      "options": [
+        "An older transaction processing system built for a mainframe",
+        "A SaaS application running in a public cloud",
+        "An employee's personal smartphone",
+        "An open-source Linux server"
+      ],
+      "answer": 0,
+      "explain": "遗留系统是为大型机开发的老式交易处理系统，替换成本太高所以一直在用。"
+    },
+    {
+      "id": "q38",
+      "section": "ch5",
+      "stem": "\"One telephone is useless; a million telephones are enormously valuable.\" This illustrates:",
+      "options": [
+        "Moore's Law",
+        "Metcalfe's Law",
+        "the Law of Mass Digital Storage",
+        "the law of diminishing returns"
+      ],
+      "answer": 1,
+      "explain": "梅特卡夫定律：网络的价值随成员数量呈指数增长。"
+    },
+    {
+      "id": "q39",
+      "section": "ch5",
+      "stem": "Hardware and software account for roughly what share of total cost of ownership (TCO)?",
+      "options": [
+        "80%",
+        "50%",
+        "20%",
+        "95%"
+      ],
+      "answer": 2,
+      "explain": "硬件和软件只占 TCO 的约 20%，其余是安装、培训、支持、维护、停机、场地和能源。"
+    },
+    {
+      "id": "q40",
+      "section": "ch5",
+      "stem": "Which of the following statements about the five eras of IT infrastructure is NOT true?",
+      "options": [
+        "The mainframe and minicomputer era began in 1959.",
+        "Ethernet helped drive the adoption of client/server computing.",
+        "The enterprise computing era used Internet standards to integrate disparate networks.",
+        "Each new era completely replaced the one before it."
+      ],
+      "answer": 3,
+      "explain": "每个时代都写着“至今”，新时代不会完全取代旧时代。银行和电信的主力仍是 IBM 大型机。"
+    }
+  ]
+}

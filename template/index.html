@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__QUIZ_TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<!--
+  QuizPress engine. Do not edit per quiz: the question bank is injected by scripts/build.py
+  into the #quiz-data element below. Everything else is the same for every subject.
+-->
+<style>
+/* Layout: one column. Home is a ruled list of sections plus a wrong-answer book; practice shows one question at a time under a segmented progress bar. */
+:root {
+  --bg: #f4f5f8;
+  --surface: #ffffff;
+  --line: #d6dae3;
+  --ink: #171b24;
+  --muted: #5d6676;
+  --accent: #4a63d8;
+  --on-accent: #ffffff;
+  --good: #1e7c4d;
+  --good-bg: #e4f4ea;
+  --bad: #b8402f;
+  --bad-bg: #fbe9e5;
+  --seg: #d6dae3;
+  --font-body: "IBM Plex Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #141922; --surface: #1e2530; --line: #323a48; --ink: #e9ecf1; --muted: #98a1b0;
+    --accent: #8098f9; --on-accent: #141922;
+    --good: #6cc394; --good-bg: #1f352d; --bad: #e2806c; --bad-bg: #37201d; --seg: #343c4a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #141922; --surface: #1e2530; --line: #323a48; --ink: #e9ecf1; --muted: #98a1b0;
+  --accent: #8098f9; --on-accent: #141922;
+  --good: #6cc394; --good-bg: #1f352d; --bad: #e2806c; --bad-bg: #37201d; --seg: #343c4a;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+#app { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; display: flex; flex-direction: column; gap: 20px; }
+h1 { font-size: 32px; font-weight: 600; line-height: 1.2; margin: 0; text-wrap: balance; }
+.lede { color: var(--muted); margin: 0; max-width: 42em; }
+
+.list { border-top: 1px solid var(--line); }
+.item { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.item .n { font-size: 26px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+.item h2 { margin: 0; font-size: 17px; font-weight: 600; }
+.item .en { color: var(--muted); font-size: 14px; }
+.item .st { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.st b { color: var(--ink); font-weight: 600; }
+@media (max-width: 520px) { .item { grid-template-columns: 32px minmax(0, 1fr); } .item .btn { grid-column: 2; justify-self: start; } }
+
+.btn { padding: 11px 18px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-weight: 500; cursor: pointer; }
+.btn:hover:not(:disabled) { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.small { padding: 6px 12px; font-size: 14px; }
+.link { border: 0; background: none; color: var(--muted); font: inherit; cursor: pointer; padding: 4px 0; }
+.link:hover { color: var(--ink); }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.row.end { justify-content: flex-end; }
+.row.between { justify-content: space-between; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+.card h2 { margin: 0; font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+.qhead strong { font-size: 16px; font-weight: 600; }
+.segs { display: flex; gap: 4px; }
+.segs i { flex: 1; height: 7px; border-radius: 3px; background: var(--seg); min-width: 2px; }
+.segs i.cur { background: var(--ink); }
+.segs i.ok { background: var(--good); }
+.segs i.no { background: var(--bad); }
+.count { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; margin: 4px 0 0; }
+.rich { white-space: pre-wrap; overflow-wrap: anywhere; }
+.rich code { font-family: var(--font-mono); font-size: .9em; background: var(--seg); border-radius: 4px; padding: 1px 5px; }
+.rich pre { margin: 8px 0; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; white-space: pre; font-size: 14px; line-height: 1.5; }
+.rich pre code { background: none; padding: 0; }
+.qtext { font-size: 20px; font-weight: 500; line-height: 1.5; margin: 0; max-width: 36em; }
+.qimg { max-width: 100%; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+.opts { display: flex; flex-direction: column; gap: 10px; }
+.opt { display: flex; gap: 18px; align-items: baseline; width: 100%; text-align: left; padding: 14px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.opt .l { color: var(--muted); font-weight: 600; flex: none; width: 1em; }
+.opt .rich { min-width: 0; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:disabled { cursor: default; }
+.opt.ok { border-color: var(--good); background: var(--good-bg); }
+.opt.ok .l { color: var(--good); }
+.opt.no { border-color: var(--bad); background: var(--bad-bg); }
+.opt.no .l { color: var(--bad); }
+
+.fb { background: var(--surface); border-left: 4px solid var(--good); border-radius: 0 8px 8px 0; padding: 14px 18px; }
+.fb.no { border-left-color: var(--bad); }
+.fb b { display: block; color: var(--good); }
+.fb.no b { color: var(--bad); }
+.ai { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px; }
+.ai h3 { margin: 0; font-size: 13px; font-weight: 600; color: var(--accent); }
+.aiout { font-size: 15px; }
+.err { color: var(--bad); font-size: 14px; margin: 0; }
+.hint { color: var(--muted); font-size: 13px; margin: 0; }
+
+.big { font-size: 56px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.wq { display: flex; flex-direction: column; gap: 10px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.wq .meta { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.wq .qtext { font-size: 17px; }
+.wq .opt { padding: 9px 14px; font-size: 15px; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script id="quiz-data" type="application/json">__QUIZ_JSON__</script>
+<script>
+(function () {
+"use strict";
+var app = document.getElementById("app");
+function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+
+/* ---- question bank ---- */
+var D;
+try { D = JSON.parse(document.getElementById("quiz-data").textContent); } catch (e) { D = null; }
+if (!D || !D.questions || !D.questions.length) {
+  app.appendChild(el("h1", null, "No question bank"));
+  app.appendChild(el("p", "lede", "This is the bare QuizPress template. Build a quiz with: python3 scripts/build.py path/to/quiz.json"));
+  return;
+}
+var Q = D.questions, L = "ABCDEF";
+var SECS = D.sections && D.sections.length ? D.sections : [{ id: "__all", title: D.title }];
+if (!D.sections || !D.sections.length) Q.forEach(function (q) { q.section = "__all"; });
+var IDX = {}; Q.forEach(function (q, i) { IDX[q.id] = i; });
+var SECN = {}; SECS.forEach(function (s, i) { SECN[s.id] = i + 1; });
+
+/* ---- interface text ---- */
+var STR = {
+  zh: {
+    start: "开始练习", mix: "混合练习（{n} 题）", bookTitle: "错题本 {n} 道",
+    bookNote: "错过的题会一直保留，答对也不会移除；想删掉某题可以在“查看错题”里手动移出。",
+    bookEmpty: "还没有错题。练习中答错的题会自动记在这里。", drill: "练错题", viewBook: "查看错题",
+    never: "{n} 题，还没练过", best: "最高 ", last: "，上次 ", times: "，已练 {n} 次", missA: "，错题 ", missB: " 道",
+    end: "结束练习", count: "第 {a} / {b} 题", right: "答对了", wrong: "答错了，正确答案是 {x}", answerIs: "正确答案是 {x}",
+    next: "下一题", results: "查看结果", keys: "键盘：按 {a} 或 {b} 选择，按 Enter 进入下一题。",
+    missed: "错了 {n} 题，已记进错题本。", perfect: "全部答对。", again: "再练一次", home: "返回首页",
+    mixTitle: "混合练习", drillTitle: "错题练习", bookCleared: "错题本已经清空。", remove: "移出错题本",
+    meta: "错过 {n} 次", picked: "选过 {x}", blank: "未作答", aiMiss: "AI 错题分析", aiAny: "AI 讲解", regen: "重新生成",
+    busy: "Claude 现在比较忙，过一分钟再试。", failed: "这次没有生成出来，再点一次试试。", sep: "、"
+  },
+  en: {
+    start: "Start", mix: "Mixed practice ({n} questions)", bookTitle: "Missed questions: {n}",
+    bookNote: "Missed questions stay here even after you answer them correctly. Remove one by hand under “Review missed”.",
+    bookEmpty: "Nothing missed yet. Questions you answer incorrectly are saved here.", drill: "Drill missed", viewBook: "Review missed",
+    never: "{n} questions, not attempted", best: "Best ", last: ", last ", times: ", {n} attempt(s)", missA: ", ", missB: " missed",
+    end: "End session", count: "Question {a} of {b}", right: "Correct", wrong: "Incorrect. The answer is {x}", answerIs: "The answer is {x}",
+    next: "Next", results: "See results", keys: "Keyboard: press {a} or {b} to answer, Enter for the next question.",
+    missed: "{n} missed, saved to your missed questions.", perfect: "All correct.", again: "Try again", home: "Back to home",
+    mixTitle: "Mixed practice", drillTitle: "Missed questions drill", bookCleared: "No missed questions left.", remove: "Remove",
+    meta: "missed {n} time(s)", picked: "chose {x}", blank: "left blank", aiMiss: "Explain my mistake", aiAny: "Explain with AI", regen: "Regenerate",
+    busy: "Claude is busy right now. Try again in a minute.", failed: "The explanation could not be generated. Try again.", sep: ", "
+  }
+};
+var T = STR[D.uiLang] || STR.en;
+function t(k, v) { return T[k].replace(/\{(\w+)\}/g, function (_, n) { return v[n]; }); }
+document.documentElement.lang = D.uiLang === "zh" ? "zh-CN" : "en";
+
+/* ---- rich text: ```code blocks```, `inline code`, and (when D.math) $LaTeX$ via MathJax ---- */
+function rich(text, cls) {
+  var box = el("span", "rich" + (cls ? " " + cls : ""));
+  String(text == null ? "" : text).split("```").forEach(function (part, i) {
+    if (i % 2) { var pre = el("pre"); pre.appendChild(el("code", null, part.replace(/^[a-zA-Z0-9+#-]*\n/, "").replace(/\n$/, ""))); box.appendChild(pre); return; }
+    part.split("`").forEach(function (s, j) { if (!s) return; box.appendChild(j % 2 ? el("code", null, s) : document.createTextNode(s)); });
+  });
+  return box;
+}
+if (D.math) {
+  window.MathJax = { tex: { inlineMath: [["$", "$"], ["\\(", "\\)"]] }, startup: { typeset: false, ready: function () { MathJax.startup.defaultReady(); typeset(); } } };
+  var mj = document.createElement("script");
+  mj.src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"; mj.async = true;
+  document.head.appendChild(mj);
+}
+function typeset() { if (D.math && window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([app]).catch(function () {}); }
+
+/* ---- saved state: per-set stats and the wrong-answer book, kept in this browser ---- */
+var KEY = "quizpress:" + D.id;
+var st = { stats: {}, wrong: {} };
+try { var s0 = JSON.parse(localStorage.getItem(KEY) || "null"); if (s0 && s0.stats && s0.wrong) st = s0; } catch (e) {}
+Object.keys(st.wrong).forEach(function (id) { if (!(id in IDX)) delete st.wrong[id]; });
+function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+
+var view = "home", sess = null, sampleFn = null, dbNs = null, ai = {}, aiBusy = "", aiErr = "", aiCtl = null, syncChain = Promise.resolve();
+function btn(cls, text, fn) { var b = el("button", cls, text); b.type = "button"; b.addEventListener("click", fn); return b; }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+function all() { return Q.map(function (_, i) { return i; }); }
+function secIds(id) { return all().filter(function (i) { return Q[i].section === id; }); }
+function wrongIds() { return all().filter(function (i) { return st.wrong[Q[i].id]; }); }
+function ident(i) { return Q[i].options.map(function (_, k) { return k; }); }
+function secLabel(id) { return SECS.length > 1 ? "§" + SECN[id] : ""; }
+
+/* ---- Claude (only when published as a Claude artifact with sample/db declared) ---- */
+function sync() {
+  if (!dbNs) return;
+  var data = {
+    quizId: D.id, updatedAt: new Date().toISOString(), stats: st.stats,
+    wrong: wrongIds().map(function (i) {
+      var q = Q[i], w = st.wrong[q.id];
+      return { id: q.id, section: q.section, stem: q.stem, picks: w.picks.map(function (n) { return L[n]; }), pickedText: w.picks.map(function (n) { return q.options[n]; }), correct: L[q.answer], correctText: q.options[q.answer], explain: q.explain || "", times: w.times };
+    })
+  };
+  syncChain = syncChain.then(function () { return dbNs.doc("results/latest").set(data); }).catch(function () {});
+}
+function aiPrompt(i, order, picks) {
+  var q = Q[i];
+  var shown = order.map(function (o, d) { return L[d] + ". " + q.options[o]; }).join("\n");
+  var chosen = picks.map(function (o) { return L[order.indexOf(o)]; }).join(", ");
+  return "You are tutoring a student who is studying: " + D.title + "." + (D.source ? " Source material: " + D.source + "." : "") +
+    " Write in " + (D.explainLang || "English") + ", including the labels. Keep technical terms in the language of the question. Plain text only, no markdown symbols." +
+    (D.math ? " Write any formulas in LaTeX between single dollar signs." : "") +
+    " Explain this multiple-choice question in four short labelled parts: the concept being tested; why the correct option is right; why each wrong option is wrong" + (chosen ? " (start with the ones the student chose)" : "") + "; one memory tip. Keep it under about 200 words.\n\n" +
+    "Question: " + q.stem + "\n" + shown + "\nCorrect option: " + L[order.indexOf(q.answer)] + "\n" +
+    (chosen ? "Options the student chose (wrong): " + chosen + "\n" : "") + (q.explain ? "Line from the student's own notes: " + q.explain : "");
+}
+function askAI(i, order, picks) {
+  var key = i + ":" + order.join("");
+  if (aiCtl) aiCtl.abort();
+  var ctl = aiCtl = new AbortController();
+  aiBusy = key; aiErr = ""; ai[key] = "Thinking...";
+  render();
+  sampleFn(aiPrompt(i, order, picks), {
+    signal: ctl.signal,
+    onText: function (o) { ai[key] = o.text; var n = document.querySelector('[data-ai="' + key + '"]'); if (n) n.textContent = o.text; }
+  }).then(function (r) { ai[key] = r.text; if (aiBusy === key) aiBusy = ""; render(); })
+    .catch(function (e) {
+      if (ctl.signal.aborted) return;
+      if (aiBusy === key) aiBusy = "";
+      delete ai[key];
+      if (e && e.code === "not_granted") sampleFn = null; else aiErr = e && e.code === "rate_limited" ? T.busy : T.failed;
+      render();
+    });
+}
+function aiBlock(parent, i, order, picks, missed) {
+  if (!sampleFn) return;
+  var key = i + ":" + order.join(""), label = missed ? T.aiMiss : T.aiAny;
+  if (!ai[key]) {
+    var row = el("div", "row");
+    row.appendChild(btn("btn", label, function () { askAI(i, order, picks); }));
+    if (aiErr) row.appendChild(el("p", "err", aiErr));
+    parent.appendChild(row);
+    return;
+  }
+  var box = el("div", "ai"), head = el("div", "row between");
+  head.appendChild(el("h3", null, label));
+  var re = btn("link", T.regen, function () { askAI(i, order, picks); }); re.disabled = aiBusy === key; head.appendChild(re);
+  box.appendChild(head);
+  var out = aiBusy === key ? el("div", "aiout rich", ai[key]) : rich(ai[key], "aiout");
+  out.setAttribute("data-ai", key); out.style.display = "block"; box.appendChild(out);
+  parent.appendChild(box);
+}
+if (window.claude && typeof window.claude.use === "function") {
+  window.claude.use("sample").then(function (f) { sampleFn = f; if (f) render(); }).catch(function () {});
+  window.claude.use("db").then(function (d) { dbNs = d; sync(); }).catch(function () {});
+}
+
+/* ---- practice session ---- */
+function begin(mode, sec) {
+  var ids = mode === "sec" ? secIds(sec) : mode === "mix" ? all() : wrongIds();
+  if (!ids.length) return;
+  if (D.shuffleQuestions !== false) ids = shuffle(ids);
+  sess = { mode: mode, sec: sec, pos: 0, pick: [], res: [], items: ids.map(function (i) {
+    return { i: i, order: D.shuffleOptions === false || Q[i].shuffle === false ? ident(i) : shuffle(ident(i)) };
+  }) };
+  view = "quiz"; aiErr = ""; render(); window.scrollTo(0, 0);
+}
+function sessTitle() {
+  if (sess.mode === "mix") return T.mixTitle;
+  if (sess.mode === "wrong") return T.drillTitle;
+  var s = SECS[SECN[sess.sec] - 1];
+  return (SECS.length > 1 ? SECN[sess.sec] + "　" : "") + s.title;
+}
+function answer(d) {
+  var p = sess.pos, it = sess.items[p], q = Q[it.i];
+  if (sess.pick[p] != null || d >= it.order.length) return;
+  var orig = it.order[d], ok = orig === q.answer;
+  sess.pick[p] = d; sess.res[p] = ok;
+  if (!ok) {
+    var w = st.wrong[q.id] || { picks: [], times: 0 };
+    w.times++; if (w.picks.indexOf(orig) < 0) w.picks.push(orig);
+    st.wrong[q.id] = w; save(); sync();
+  }
+  render();
+}
+function next() {
+  if (sess.pick[sess.pos] == null) return;
+  aiErr = "";
+  if (sess.pos < sess.items.length - 1) { sess.pos++; render(); window.scrollTo(0, 0); return; }
+  if (sess.mode !== "wrong") {
+    var k = sess.mode === "sec" ? sess.sec : "__mix", s = st.stats[k] || { best: 0, last: 0, times: 0 }, score = sess.res.filter(Boolean).length;
+    s.best = Math.max(s.best, score); s.last = score; s.times++; st.stats[k] = s; save(); sync();
+  }
+  view = "done"; render(); window.scrollTo(0, 0);
+}
+function goHome() { view = "home"; sess = null; render(); window.scrollTo(0, 0); }
+
+/* ---- views ---- */
+function statLine(k, n, missed) {
+  var p = el("div", "st"), s = st.stats[k];
+  function b(x) { p.appendChild(el("b", null, x)); }
+  function x(y) { p.appendChild(document.createTextNode(y)); }
+  if (!s) x(t("never", { n: n }));
+  else { x(T.best); b(Math.min(s.best, n) + "/" + n); x(T.last); b(Math.min(s.last, n) + "/" + n); x(t("times", { n: s.times })); }
+  if (missed) { x(T.missA); b(String(missed)); x(T.missB); }
+  return p;
+}
+function home() {
+  app.appendChild(el("h1", null, D.title));
+  if (D.description) app.appendChild(el("p", "lede", D.description));
+  var list = el("div", "list");
+  SECS.forEach(function (sec, x) {
+    var ids = secIds(sec.id), row = el("div", "item");
+    row.appendChild(el("div", "n", String(x + 1)));
+    var body = el("div");
+    body.appendChild(el("h2", null, sec.title));
+    if (sec.subtitle) body.appendChild(el("div", "en", sec.subtitle));
+    body.appendChild(statLine(sec.id, ids.length, ids.filter(function (i) { return st.wrong[Q[i].id]; }).length));
+    row.appendChild(body);
+    var go = btn("btn primary", T.start, function () { begin("sec", sec.id); }); go.disabled = !ids.length; row.appendChild(go);
+    list.appendChild(row);
+  });
+  app.appendChild(list);
+  if (SECS.length > 1) {
+    var mix = el("div", "row");
+    mix.appendChild(btn("btn", t("mix", { n: Q.length }), function () { begin("mix"); }));
+    if (st.stats.__mix) mix.appendChild(statLine("__mix", Q.length, 0));
+    app.appendChild(mix);
+  }
+  var n = wrongIds().length, card = el("div", "card");
+  card.appendChild(el("h2", null, t("bookTitle", { n: n })));
+  card.appendChild(el("p", null, n ? T.bookNote : T.bookEmpty));
+  var row = el("div", "row");
+  var a = btn("btn primary", T.drill, function () { begin("wrong"); }); a.disabled = !n; row.appendChild(a);
+  var b = btn("btn", T.viewBook, function () { view = "book"; aiErr = ""; render(); window.scrollTo(0, 0); }); b.disabled = !n; row.appendChild(b);
+  card.appendChild(row); app.appendChild(card);
+}
+function stem(parent, q) {
+  var p = el("p", "qtext"); p.appendChild(rich(q.stem)); parent.appendChild(p);
+  if (q.image) { var im = el("img", "qimg"); im.src = q.image; im.alt = q.imageAlt || ""; parent.appendChild(im); }
+}
+function optionList(i, order, state) {
+  var box = el("div", "opts");
+  order.forEach(function (o, d) {
+    var b = el("button", "opt"); b.type = "button";
+    b.appendChild(el("span", "l", L[d])); b.appendChild(rich(Q[i].options[o]));
+    var s = state(d, o, b); if (s) b.classList.add(s);
+    box.appendChild(b);
+  });
+  return box;
+}
+function feedback(parent, cls, title, text) {
+  var fb = el("div", "fb" + cls); fb.appendChild(el("b", null, title)); if (text) fb.appendChild(rich(text)); parent.appendChild(fb);
+}
+function quiz() {
+  var p = sess.pos, it = sess.items[p], q = Q[it.i], picked = sess.pick[p], done = picked != null, n = it.order.length;
+  var head = el("div", "row between qhead");
+  head.appendChild(el("strong", null, sessTitle()));
+  head.appendChild(btn("link", T.end, goHome));
+  app.appendChild(head);
+  var segs = el("div", "segs");
+  sess.items.forEach(function (_, k) { var s = el("i"); if (sess.res[k] === true) s.className = "ok"; else if (sess.res[k] === false) s.className = "no"; else if (k === p) s.className = "cur"; segs.appendChild(s); });
+  app.appendChild(segs);
+  app.appendChild(el("p", "count", t("count", { a: p + 1, b: sess.items.length }) + (sess.mode === "sec" || !secLabel(q.section) ? "" : "　" + secLabel(q.section))));
+  stem(app, q);
+  app.appendChild(optionList(it.i, it.order, function (d, o, b) {
+    if (!done) { b.addEventListener("click", function () { answer(d); }); return ""; }
+    b.disabled = true;
+    return o === q.answer ? "ok" : d === picked ? "no" : "";
+  }));
+  if (done) {
+    var ok = sess.res[p];
+    feedback(app, ok ? "" : " no", ok ? T.right : t("wrong", { x: L[it.order.indexOf(q.answer)] }), q.explain);
+    aiBlock(app, it.i, it.order, ok ? [] : [it.order[picked]], !ok);
+    var row = el("div", "row end");
+    row.appendChild(btn("btn primary", p < sess.items.length - 1 ? T.next : T.results, next));
+    app.appendChild(row);
+  }
+  app.appendChild(el("p", "hint", t("keys", { a: "A–" + L[n - 1], b: "1–" + n })));
+}
+function finished() {
+  var score = sess.res.filter(Boolean).length, n = sess.items.length, miss = n - score, m = sess.mode, c = sess.sec;
+  var head = el("div", "row between qhead"); head.appendChild(el("strong", null, sessTitle())); app.appendChild(head);
+  var segs = el("div", "segs"); sess.res.forEach(function (r) { segs.appendChild(el("i", r ? "ok" : "no")); }); app.appendChild(segs);
+  app.appendChild(el("div", "big", score + " / " + n));
+  app.appendChild(el("p", "lede", miss ? t("missed", { n: miss }) : T.perfect));
+  var row = el("div", "row");
+  row.appendChild(btn("btn primary", T.again, function () { begin(m, c); }));
+  if (wrongIds().length && m !== "wrong") row.appendChild(btn("btn", T.drill, function () { begin("wrong"); }));
+  row.appendChild(btn("btn", T.home, goHome));
+  app.appendChild(row);
+}
+function book() {
+  var ids = wrongIds(), head = el("div", "row between");
+  head.appendChild(el("h1", null, t("bookTitle", { n: ids.length })));
+  head.appendChild(btn("link", T.home, goHome));
+  app.appendChild(head);
+  if (!ids.length) { app.appendChild(el("p", "lede", T.bookCleared)); return; }
+  var list = el("div", "list");
+  ids.forEach(function (i) {
+    var q = Q[i], w = st.wrong[q.id], order = ident(i), box = el("div", "wq");
+    var meta = [secLabel(q.section), t("meta", { n: w.times }), w.picks.length ? t("picked", { x: w.picks.map(function (n) { return L[n]; }).join(T.sep) }) : T.blank];
+    box.appendChild(el("div", "meta", meta.filter(Boolean).join("　")));
+    stem(box, q);
+    box.appendChild(optionList(i, order, function (d, o, b) { b.disabled = true; return o === q.answer ? "ok" : w.picks.indexOf(o) >= 0 ? "no" : ""; }));
+    feedback(box, "", t("answerIs", { x: L[q.answer] }), q.explain);
+    aiBlock(box, i, order, w.picks, true);
+    var row = el("div", "row end");
+    row.appendChild(btn("btn small", T.remove, function () { delete st.wrong[q.id]; save(); sync(); render(); }));
+    box.appendChild(row);
+    list.appendChild(box);
+  });
+  app.appendChild(list);
+}
+function render() {
+  app.textContent = "";
+  if (view === "quiz" && sess) quiz(); else if (view === "done" && sess) finished(); else if (view === "book") book(); else home();
+  typeset();
+}
+document.addEventListener("keydown", function (e) {
+  if (view !== "quiz" || !sess || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "Enter") { if (sess.pick[sess.pos] != null) { e.preventDefault(); next(); } return; }
+  if (e.key.length !== 1) return;
+  var k = e.key.toLowerCase(), d = "abcdef".indexOf(k);
+  if (d < 0) d = "123456".indexOf(k);
+  if (d >= 0) answer(d);
+});
+render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "id": "demo-features",
+  "title": "QuizPress feature demo",
+  "description": "A tiny bank that exercises formulas, code blocks, fixed option order and a two-option question.",
+  "source": "QuizPress examples",
+  "uiLang": "en",
+  "explainLang": "English",
+  "math": true,
+  "questions": [
+    {
+      "id": "math-1",
+      "stem": "What is the derivative of $f(x) = x^2 \\sin x$?",
+      "options": ["$2x \\sin x + x^2 \\cos x$", "$2x \\cos x$", "$x^2 \\cos x$", "$2x \\sin x - x^2 \\cos x$"],
+      "answer": 0,
+      "explain": "Product rule: $(uv)' = u'v + uv'$ with $u = x^2$ and $v = \\sin x$."
+    },
+    {
+      "id": "code-1",
+      "stem": "What does this Python snippet print?\n```python\nxs = [1, 2, 3]\nys = xs\nys.append(4)\nprint(len(xs))\n```",
+      "options": ["3", "4", "It raises an error", "`None`"],
+      "answer": 1,
+      "explain": "`ys = xs` binds a second name to the same list, so the append is visible through `xs`."
+    },
+    {
+      "id": "fixed-1",
+      "stem": "Which of these are prime numbers?",
+      "options": ["2", "9", "13", "Both A and C"],
+      "answer": 3,
+      "shuffle": false,
+      "explain": "2 and 13 are prime; 9 is 3 × 3. The last option refers to others by letter, so this question sets \"shuffle\": false."
+    },
+    {
+      "id": "tf-1",
+      "stem": "True or false: a hash table lookup is $O(1)$ in the worst case.",
+      "options": ["True", "False"],
+      "answer": 1,
+      "explain": "Average case is $O(1)$; with many collisions the worst case is $O(n)$."
+    }
+  ]
+}
