@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
 <!--
-  QuizPress engine. Do not edit per quiz: the question bank is injected by scripts/build.py
+  SocraticQuiz engine. Do not edit per quiz: the question bank is injected by scripts/build.py
   into the #quiz-data element below. Everything else is the same for every subject.
 -->
 <style>
@@ -130,7 +130,7 @@ var D;
 try { D = JSON.parse(document.getElementById("quiz-data").textContent); } catch (e) { D = null; }
 if (!D || !D.questions || !D.questions.length) {
   app.appendChild(el("h1", null, "No question bank"));
-  app.appendChild(el("p", "lede", "This is the bare QuizPress template. Build a quiz with: python3 scripts/build.py path/to/quiz.json"));
+  app.appendChild(el("p", "lede", "This is the bare SocraticQuiz template. Build a quiz with: python3 scripts/build.py path/to/quiz.json"));
   return;
 }
 var Q = D.questions, L = "ABCDEF";
@@ -188,7 +188,7 @@ if (D.math) {
 function typeset() { if (D.math && window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([app]).catch(function () {}); }
 
 /* ---- saved state: per-set stats and the wrong-answer book, kept in this browser ---- */
-var KEY = "quizpress:" + D.id;
+var KEY = "socraticquiz:" + D.id;
 var st = { stats: {}, wrong: {} };
 try { var s0 = JSON.parse(localStorage.getItem(KEY) || "null"); if (s0 && s0.stats && s0.wrong) st = s0; } catch (e) {}
 Object.keys(st.wrong).forEach(function (id) { if (!(id in IDX)) delete st.wrong[id]; });

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check a QuizPress question bank (quiz.json) before it is built.
+"""Check a SocraticQuiz question bank (quiz.json) before it is built.
 
 Usage: python3 scripts/validate.py path/to/quiz.json
 Exit code 0 = no errors (warnings may still be printed), 1 = errors.

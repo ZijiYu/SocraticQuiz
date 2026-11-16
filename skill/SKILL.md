@@ -1,9 +1,9 @@
 ---
-name: quizpress
-description: Turn study notes for any subject into a multiple-choice practice web page (per-section drills, wrong-answer book, AI explanations) by writing only a quiz.json and building it with the QuizPress engine; also writes missed questions back into the notes. Use when the user asks for MCQs, a quiz page or practice questions from notes, slides or a textbook chapter.
+name: socratic-quiz
+description: Turn study notes for any subject into a multiple-choice practice web page (per-section drills, wrong-answer book, AI explanations) by writing only a quiz.json and building it with the SocraticQuiz engine; also writes missed questions back into the notes. Use when the user asks for MCQs, a quiz page or practice questions from notes, slides or a textbook chapter.
 ---
 
-# QuizPress
+# SocraticQuiz
 
 The page engine is fixed. Per quiz you write ONE file, `quiz.json`. Never write or edit HTML, never print the template, never paste the bank back into chat.
 
@@ -11,9 +11,9 @@ The page engine is fixed. Per quiz you write ONE file, `quiz.json`. Never write 
 
 Need three files, layout kept: `template/index.html`, `scripts/build.py`, `scripts/validate.py`.
 
-1. Already in the working directory as `quizpress/` → use it.
-2. The user has given a git URL for their QuizPress repo → `git clone` it.
-3. Device tools present → stage those three files from the user's local `quizpress` folder (ask once where it is).
+1. Already in the working directory as `SocraticQuiz/` → use it.
+2. Otherwise `git clone --depth 1 https://github.com/ZijiYu/SocraticQuiz.git`.
+3. If the clone fails and device tools are present → stage those three files from the user's local `SocraticQuiz` folder (ask once where it is).
 4. Otherwise ask the user for the repo.
 
 Do not read `template/index.html`; it is only an input to the build.
@@ -52,10 +52,10 @@ Question rules:
 ## 4. Build and publish
 
 ```
-python3 quizpress/scripts/build.py path/to/quiz.json
+python3 SocraticQuiz/scripts/build.py path/to/quiz.json
 ```
 
-Fix every ERROR and rebuild; read warnings and fix the ones that are real. Output: `quizpress/dist/<id>/index.html`, one self-contained file.
+Fix every ERROR and rebuild; read warnings and fix the ones that are real. Output: `SocraticQuiz/dist/<id>/index.html`, one self-contained file.
 
 - Artifact tools available: publish that file with title = quiz title, then declare capabilities `{"sample":{},"db":{},"user":{}}` (new page: publish first, then declare). These light up the AI explanation button and the results record.
 - No artifact tools: send the HTML file. It works offline except formulas and AI.

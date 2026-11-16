@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "QuizPress question bank",
+  "title": "SocraticQuiz question bank",
   "type": "object",
   "required": ["id", "title", "questions"],
   "properties": {

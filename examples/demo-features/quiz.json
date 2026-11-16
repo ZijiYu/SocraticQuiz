@@ -1,8 +1,8 @@
 {
   "id": "demo-features",
-  "title": "QuizPress feature demo",
+  "title": "SocraticQuiz feature demo",
   "description": "A tiny bank that exercises formulas, code blocks, fixed option order and a two-option question.",
-  "source": "QuizPress examples",
+  "source": "SocraticQuiz examples",
   "uiLang": "en",
   "explainLang": "English",
   "math": true,

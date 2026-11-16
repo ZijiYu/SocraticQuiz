@@ -1,10 +1,10 @@
-# QuizPress
+# SocraticQuiz
 
 把任意学科的笔记变成选择题练习网页。网页引擎是固定的，每份笔记只需要写一个 `quiz.json`。
 
 ## 为什么这样设计
 
-生成一个完整网页要输出几百行 HTML/JS，每换一份笔记就重写一遍很浪费。QuizPress 把两部分拆开：
+生成一个完整网页要输出几百行 HTML/JS，每换一份笔记就重写一遍很浪费。SocraticQuiz 把两部分拆开：
 
 | 部分 | 文件 | 谁来写 | 多久变一次 |
 | --- | --- | --- | --- |
@@ -73,7 +73,7 @@ open dist/mis-laudon-ch1-5/index.html
 
 ## 数据保存在哪
 
-成绩和错题本保存在浏览器的 localStorage 里（键为 `quizpress:<id>`），换浏览器或设备不会同步。
+成绩和错题本保存在浏览器的 localStorage 里（键为 `socraticquiz:<id>`），换浏览器或设备不会同步。
 
 ## 已知限制
 
