@@ -152,6 +152,17 @@ python3 scripts/build.py examples/demo-features/quiz.json
 
 本地直接打开 HTML 也能练习，只是没有这两项。
 
+## 配套 skill：study-textbook
+
+[`skills/study-textbook/SKILL.md`](skills/study-textbook/SKILL.md) 把课件、练习题和复习资料写成一本结构化的学习课本（Claude Doc）：
+
+- 目录、知识结构图、按章讲解、公式速查表和考前自测题；
+- 练习题、复习样题和 SocraticQuiz 题库里考过的知识点标红，只看红字也能复习；
+- 统一的 Markdown 排版：固定的标题层级、提示块、例题模板和强调规则；
+- 需要时导出为 Obsidian / Typora 风格的 `.md` 文件（callout、`==高亮==`、mermaid 流程图）。
+
+先用 study-textbook 写课本，再用 SocraticQuiz 出题练习，错题写回笔记。
+
 ## Obsidian 插件（设计中）
 
 计划让同一份 `quiz.json` 和同一个引擎也能在 Obsidian 里直接使用：在笔记上运行命令生成题库，在侧边栏里练习，用你自己的 AI 服务做讲解，错题总结自动写回当前笔记。
@@ -168,6 +179,7 @@ schema/quiz.schema.json    题库的 JSON Schema
 examples/mis/              40 题示例
 examples/demo-features/    公式、代码块、固定选项顺序、判断题
 skill/SKILL.md             agent 的操作说明
+skills/study-textbook/     配套 skill：把课件写成学习课本
 docs/obsidian-plugin.md    Obsidian 插件设计
 ```
 
