@@ -158,8 +158,8 @@ python3 scripts/build.py examples/demo-features/quiz.json
 
 - 目录、知识结构图、按章讲解、公式速查表和考前自测题；
 - 练习题、复习样题和 SocraticQuiz 题库里考过的知识点标红，只看红字也能复习；
-- 统一的 Markdown 排版：固定的标题层级、提示块、例题模板和强调规则；
-- 需要时导出为 Obsidian / Typora 风格的 `.md` 文件（callout、`==高亮==`、mermaid 流程图）。
+- 按 Obsidian 的笔记逻辑美化：属性、语义 callout、折叠目录和自测题、`==高亮==`、mermaid 图、脚注和任务清单，只用原生语法；
+- 资料来自 Obsidian 笔记库时直接写成 `<源笔记名> claude.md` 放在旁边，否则写成 Claude Doc。
 
 先用 study-textbook 写课本，再用 SocraticQuiz 出题练习，错题写回笔记。
 
