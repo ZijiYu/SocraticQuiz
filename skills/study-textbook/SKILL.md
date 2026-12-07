@@ -1,6 +1,6 @@
 ---
 name: "study-textbook"
-description: "把课程课件、练习题和复习资料写成通俗易懂、按 Obsidian 笔记逻辑美化的结构化学习课本（Obsidian 笔记或 Claude Doc），考过的知识点标红。用户要求“写课本/教材/复习讲义”，或要把笔记整理美化成课本时使用。"
+description: "把课件、练习题和复习资料写成通俗易懂、按 Obsidian 笔记逻辑美化的学习课本（Obsidian 笔记或 Claude Doc），考过的知识点标红。用户要写课本/教材/复习讲义，或把笔记整理美化成课本时使用。"
 ---
 
 # 学习课本写作规范
