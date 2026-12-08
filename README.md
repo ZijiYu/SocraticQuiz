@@ -6,6 +6,10 @@
 </p>
 
 <p align="center">
+  <b>简体中文</b> · <a href="README.en.md">English</a>
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/Claude-Skills-D97757?logo=anthropic&logoColor=white" alt="Claude Skills">
   <img src="https://img.shields.io/badge/Obsidian-%E5%8E%9F%E7%94%9F%E8%AF%AD%E6%B3%95-7C3AED?logo=obsidian&logoColor=white" alt="Obsidian 原生语法">
   <img src="https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white" alt="Python 3">
